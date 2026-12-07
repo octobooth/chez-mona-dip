@@ -15,6 +15,7 @@ npm start
 | Route | Returns |
 |---|---|
 | `GET /dishes` | The whole menu |
+| `GET /dishes/search?q=chicken` | Dishes whose name contains `q` (case-insensitive for ASCII letters), or an empty list if none match. Missing, blank, or repeated `q` returns `400`. |
 | `GET /dishes/:id` | One dish, or `404` |
 
 ## Test it

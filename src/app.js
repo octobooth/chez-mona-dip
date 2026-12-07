@@ -38,6 +38,19 @@ app.get('/dishes', (req, res) => {
   });
 });
 
+app.get('/dishes/search', (req, res) => {
+  const { q } = req.query;
+  if (typeof q !== 'string' || !q.trim()) {
+    return res.status(400).json({ error: 'Provide a non-empty search query (q)' });
+  }
+
+  const term = q.replace(/[\\%_]/g, '\\$&');
+  db.all("SELECT * FROM dishes WHERE name LIKE ? ESCAPE '\\' ORDER BY id", [`%${term}%`], (err, rows) => {
+    if (err) return res.status(500).json({ error: 'Could not search the menu' });
+    res.json(rows);
+  });
+});
+
 app.get('/dishes/:id', (req, res) => {
   db.get('SELECT * FROM dishes WHERE id = ?', [req.params.id], (err, row) => {
     if (err) return res.status(500).json({ error: 'Could not load the dish' });
